@@ -201,6 +201,9 @@ li.open .rhead{background:var(--active)}
 .kv div{min-width:0}
 .kv dt{color:var(--muted);font-size:13px}
 .kv dd{margin:0;overflow-wrap:anywhere}
+.sp{font-weight:500}
+.sp.good{color:var(--positive)}
+.sp.slow{color:var(--pill-warning-ink)}
 .matches{font-size:13px;line-height:20px}
 .matches span{color:var(--muted)}
 .ai{font-size:13px;line-height:20px;background:var(--surface);border-radius:var(--radius-control);padding:8px 10px}
@@ -442,7 +445,7 @@ li.open .rhead{background:var(--active)}
       </details>
       <div class="foot">
         <p><b>Revistas</b> es una herramienta de <b>INDEX Lab</b> para investigadores y autores.</p>
-        <p><b>Fuentes.</b> Scopus: SCImago Journal Rank 2025, publicado en 2026, con cuartiles, categorías y cobertura. Acceso abierto: Directory of Open Access Journals (DOAJ), con idiomas, palabras clave y APC. Temas de investigación y sitios web oficiales: OpenAlex (datos abiertos CC0), compilados por el proyecto JournalScope.</p>
+        <p><b>Fuentes.</b> Scopus: SCImago Journal Rank 2025, publicado en 2026, con cuartiles, categorías y cobertura. Acceso abierto: Directory of Open Access Journals (DOAJ), con idiomas, palabras clave y APC. Temas de investigación y sitios web oficiales: OpenAlex (datos abiertos CC0), compilados por el proyecto JournalScope. Tiempos del envío a la publicación: declarados por cada revista a DOAJ (junio 2026).</p>
         <p><b>Antes de enviar.</b> Confirma en la web de cada revista su alcance, el costo vigente y las normas para autores. Desconfía de revistas que no estén en estas bases y prometan publicación rápida.</p>
       </div>
     </section>
@@ -509,7 +512,7 @@ async function loadData(){
     for(const c of cats) for(const t of catTok[c[0]]) set.add(t);
     for(const s of r[13]) for(const t of subTok[s]) set.add(t);
     const c=obj.ctys[r[3]]||"";
-    return {i,t:r[0],issn:r[1],pub:obj.pubs[r[2]]||"",cty:c,q:r[4],sjr:r[5]/1000,h:r[6],cats,fl:r[8],cov:r[9],sid:r[10],did:r[11],kws,subs:r[13],langs:r[14].map(l=>obj.langs[l]),langEst:r[14].length?"":guessLang(r[0],c),apc:r[15],rev:r[16]>=0?obj.revs[r[16]]:"",fam:r[17]??6,url:r[18]||"",tp:r[19]||[],set,title,latam:LATAM.has(c)};
+    return {i,t:r[0],issn:r[1],pub:obj.pubs[r[2]]||"",cty:c,q:r[4],sjr:r[5]/1000,h:r[6],cats,fl:r[8],cov:r[9],sid:r[10],did:r[11],kws,subs:r[13],langs:r[14].map(l=>obj.langs[l]),langEst:r[14].length?"":guessLang(r[0],c),apc:r[15],rev:r[16]>=0?obj.revs[r[16]]:"",fam:r[17]??6,url:r[18]||"",tp:r[19]||[],wk:r[20]||0,last:r[21]||"",docs:r[22]||0,set,title,latam:LATAM.has(c)};
   });
   const m=obj.meta;
   $("#fresh").innerHTML=`Datos: <b>SCImago 2025</b> · DOAJ al <b>${fmtDate(m.doaj)}</b><br><span class="num">${fmt(m.n)}</span> revistas, <span class="num">${fmt(m.n_scopus)}</span> en Scopus`;
@@ -936,6 +939,17 @@ document.addEventListener("click",async e=>{
   if(u){S.sites[skey(j)]=u;saveSites();document.querySelectorAll(`a[data-site="${j.i}"]`).forEach(x=>x.href=u);}
   w.location.href=u||fichaUrl(j);
 });
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function speedText(j){   // weeks from submission to publication, as declared by the journal to DOAJ
+  if(!j.wk) return "";
+  const m=j.wk/4.35, t=j.wk<=6?`${j.wk} semanas`:m<1.5?"1 mes":`${Math.round(m)} meses`;
+  const lvl=j.wk<=8?["rápida","good"]:j.wk<=20?["normal",""]:["lenta","slow"];
+  return `<span class="sp ${lvl[1]}">${t}</span> <span class="muted">(${j.wk} sem. en promedio; ${lvl[0]})</span>`;
+}
+function paceText(j){
+  if(!j.docs) return "";
+  return `${fmt(j.docs)} artículos publicados en 2025`;
+}
 function apcText(j){ if(j.fl&8) return j.fl&16?esc(j.apc):"Sin APC"; if(j.fl&4) return "Sin APC"; if(j.fl&2) return ""; return "Suscripción"; }
 const APC_TIP=j=>(j.fl&8)||(j.fl&4)?"":(j.fl&2)?"Revista de acceso abierto que no informa su APC en estas bases: revisa su web":"Revista por suscripción: publicar suele ser gratis; el acceso abierto opcional tiene costo";
 function row(o,n){
@@ -956,6 +970,9 @@ function row(o,n){
     kv.push(["Acceso",((j.fl&2)||doaj)?"Abierto":"Suscripción o híbrido"],["Costo para el autor",apc==="Suscripción"?"Publicar suele ser gratis; el acceso abierto opcional se paga (revisar en la web)":(apc||'<span class="muted">No informado: revisar en la web</span>')]);
     if(doaj&&(j.fl&32)&&(j.fl&16)) kv.push(["Exoneraciones","Sí, para autores de países en desarrollo"]);
     kv.push(["Idiomas",j.langs.length?j.langs.map(l=>ES_LANG[l]||l).join(", "):(j.langEst?`${ES_LANG[j.langEst]} <span class="muted">(estimado por el título)</span>`:"No informado")]);
+    kv.push(["Del envío a la publicación",speedText(j)||'<span class="muted">No informado: revisar en su web</span>']);
+    kv.push(["Ritmo de publicación",paceText(j)||'<span class="muted">No informado: revisar en su web</span>']);
+    if(j.last){const [y,mo]=j.last.split("-"); kv.push(["Último artículo registrado en DOAJ",`${MES[+mo-1]} ${y}`]);}
     if(j.rev) kv.push(["Revisión",ES_REV[j.rev]||j.rev]);
     if(j.issn) kv.push(["ISSN",`<span class="issn">${esc(j.issn)}</span>`]);
     const cats=j.cats.map(([c,q])=>esc(D.cats[c])+(q?" Q"+q:"")).join(" · ");
@@ -1065,8 +1082,8 @@ const dedupe=a=>{const m=new Map();for(const x of a) if(!m.has(x.id)) m.set(x.id
 /* ---------- export ---------- */
 function rowsOut(){
   const D=S.data;
-  const head=["Puesto","Revista","Afinidad (%)","Editorial","País","ISSN","Indexación","Cuartil","Cobertura Scopus hasta","SJR","H-index","Acceso abierto","Costo para el autor","Idiomas","Coincidencias","Ficha"];
-  const rows=S.results.slice(0,100).map((o,n)=>{const j=o.j;return [n+1,j.t,Math.round(o.rel*100),j.pub,cty(j.cty),j.issn,[j.fl&1?"Scopus":"",j.fl&8?"DOAJ":""].filter(Boolean).join(" + "),j.fl&1?(j.q?"Q"+j.q:"sin cuartil"):"",j.fl&1?j.cov:"",j.fl&1?j.sjr.toFixed(3):"",j.fl&1?j.h:"",((j.fl&2)||(j.fl&8))?"Sí":"No",(apcText(j)||"Revisar en la web").replace(/&amp;/g,"&"),langsOf(j).map(l=>ES_LANG[l]||l).join(", ")+(j.langs.length||!j.langEst?"":" (estimado)"),[...o.mc.map(([c])=>D.cats[c]),...o.mk].join("; "),j.fl&1?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:`https://doaj.org/toc/${j.did}`];});
+  const head=["Puesto","Revista","Afinidad (%)","Editorial","País","ISSN","Indexación","Cuartil","Cobertura Scopus hasta","Semanas del envío a la publicación","Artículos en 2025","SJR","H-index","Acceso abierto","Costo para el autor","Idiomas","Coincidencias","Ficha"];
+  const rows=S.results.slice(0,100).map((o,n)=>{const j=o.j;return [n+1,j.t,Math.round(o.rel*100),j.pub,cty(j.cty),j.issn,[j.fl&1?"Scopus":"",j.fl&8?"DOAJ":""].filter(Boolean).join(" + "),j.fl&1?(j.q?"Q"+j.q:"sin cuartil"):"",j.fl&1?j.cov:"",j.wk||"",j.docs||"",j.fl&1?j.sjr.toFixed(3):"",j.fl&1?j.h:"",((j.fl&2)||(j.fl&8))?"Sí":"No",(apcText(j)||"Revisar en la web").replace(/&amp;/g,"&"),langsOf(j).map(l=>ES_LANG[l]||l).join(", ")+(j.langs.length||!j.langEst?"":" (estimado)"),[...o.mc.map(([c])=>D.cats[c]),...o.mk].join("; "),j.fl&1?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:`https://doaj.org/toc/${j.did}`];});
   return [head,...rows];
 }
 $("#btnCsv").addEventListener("click",async()=>{
