@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="INDEX Lab Revistas: encuentra revistas científicas para tu artículo: cuartil SCImago 2025, cobertura en Scopus hasta 2026, APC, idioma y región. Gratis.">
 <meta property="og:title" content="INDEX Lab Revistas">
-<meta property="og:description" content="Revistas Scopus y DOAJ afines a tu artículo, con cuartil, cobertura 2026, costo e idioma.">
+<meta property="og:description" content="Revistas Scopus y SciELO afines a tu artículo, con cuartil, cobertura 2026, costo e idioma.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23141414%22/%3E%3Crect x=%229%22 y=%229%22 width=%225%22 height=%2222%22 rx=%221%22 fill=%22%23fff%22/%3E%3Crect x=%2216%22 y=%2213%22 width=%225%22 height=%2218%22 rx=%221%22 fill=%22%23bdbdbd%22/%3E%3Crect x=%2223%22 y=%2217%22 width=%225%22 height=%2214%22 rx=%221%22 fill=%22%238a8a8a%22/%3E%3Ccircle cx=%2231%22 cy=%2211%22 r=%223%22 fill=%22%231d5fbf%22/%3E%3C/svg%3E">
 <script data-goatcounter="https://indexlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <title>INDEX Lab Revistas</title>
@@ -291,7 +291,7 @@ li.open .rhead{background:var(--active)}
 
       <section class="panel" id="p-fil" aria-labelledby="h-fil">
         <h2 id="h-fil">Filtros</h2>
-        <label class="switch" for="fActive"><input type="checkbox" id="fActive" checked><i></i><span><b>Cobertura en Scopus hasta 2026</b><br><span class="help">Deja fuera las descontinuadas y las que solo están en DOAJ.</span></span></label>
+        <label class="switch" for="fActive"><input type="checkbox" id="fActive" checked><i></i><span><b>Cobertura en Scopus hasta 2026</b><br><span class="help">Deja fuera las revistas que Scopus ya no cubre (salvo que sigan en SciELO).</span></span></label>
         <fieldset class="fs"><legend>Cuartil</legend>
           <div class="toggles" id="fQ">
             <button type="button" class="tg" data-q="1" aria-pressed="true"><i style="background:var(--q1)"></i>Q1</button>
@@ -299,16 +299,16 @@ li.open .rhead{background:var(--active)}
             <button type="button" class="tg" data-q="3" aria-pressed="true"><i style="background:var(--q3)"></i>Q3</button>
             <button type="button" class="tg" data-q="4" aria-pressed="true"><i style="background:var(--q4)"></i>Q4</button>
             <button type="button" class="tg" data-q="0" aria-pressed="true"><i style="background:var(--q0)"></i>Scopus sin cuartil</button>
-            <button type="button" class="tg" data-q="d" aria-pressed="false"><i style="background:var(--hue-pale)"></i>Solo DOAJ</button>
+            <button type="button" class="tg" data-q="d" aria-pressed="true"><i style="background:var(--hue-pale)"></i>Solo SciELO</button>
           </div>
-          <span class="help" id="qHelp">Para ver revistas solo DOAJ, apaga el filtro de cobertura Scopus.</span>
+          <span class="help" id="qHelp">Para ver revistas que solo están en SciELO, apaga el filtro de cobertura Scopus.</span>
         </fieldset>
         <label class="lbl" for="fIdx">Indexación
           <select id="fIdx">
-            <option value="all">Scopus o DOAJ</option>
+            <option value="all">Scopus o SciELO</option>
             <option value="scopus">En Scopus</option>
-            <option value="doaj">En DOAJ (acceso abierto verificado)</option>
-            <option value="both">En Scopus y DOAJ a la vez</option>
+            <option value="scielo">En SciELO</option>
+            <option value="both">En Scopus y SciELO a la vez</option>
           </select>
         </label>
         <div class="grid2">
@@ -344,7 +344,7 @@ li.open .rhead{background:var(--active)}
         <div class="ph"><h2 id="h-prof">Temas del artículo</h2><span class="aside">peso 1 a 3</span></div>
         <div class="group"><span class="glabel">Temas de investigación detectados</span><div class="chips" id="topChips"></div></div>
         <div class="group"><span class="glabel">Categorías Scopus</span><div class="chips" id="catChips"></div></div>
-        <div class="group"><span class="glabel">Materias DOAJ</span><div class="chips" id="subChips"></div></div>
+        <div class="group"><span class="glabel">Materias</span><div class="chips" id="subChips"></div></div>
         <div class="adder">
           <label class="lbl" for="addTopic">Añadir categoría o materia
             <input type="text" id="addTopic" placeholder="Education, Public Administration…" autocomplete="off">
@@ -392,7 +392,8 @@ li.open .rhead{background:var(--active)}
       <button type="button" class="btn more" id="btnMore" hidden>Ver 25 más</button>
       <div class="foot">
         <p><b>Revistas</b> es una herramienta de <b>INDEX Lab</b> para investigadores y autores.</p>
-        <p><b>Fuentes.</b> Scopus: SCImago Journal Rank 2025, publicado en 2026, con cuartiles, categorías y cobertura. Acceso abierto: Directory of Open Access Journals (DOAJ), con idiomas, palabras clave y APC. Temas de investigación y sitios web oficiales: OpenAlex (datos abiertos CC0), compilados por el proyecto JournalScope. Tiempos del envío a la publicación: declarados por cada revista a DOAJ (junio 2026).</p>
+        <p><b>Indexación.</b> La herramienta muestra solo revistas indexadas en Scopus o en SciELO. Web of Science se añadirá cuando contemos con su lista oficial.</p>
+        <p><b>Fuentes.</b> Scopus: SCImago Journal Rank 2025, publicado en 2026, con cuartiles, categorías y cobertura. SciELO: lista oficial de revistas de la red SciELO (diciembre 2026). Datos complementarios de acceso abierto: Directory of Open Access Journals (DOAJ), con idiomas, palabras clave y APC. Temas de investigación y sitios web oficiales: OpenAlex (datos abiertos CC0), compilados por el proyecto JournalScope. Tiempos del envío a la publicación: declarados por cada revista a DOAJ (junio 2026).</p>
         <p><b>Antes de enviar.</b> Confirma en la web de cada revista su alcance, el costo vigente y las normas para autores. Desconfía de revistas que no estén en estas bases y prometan publicación rápida.</p>
       </div>
     </section>
@@ -443,10 +444,10 @@ async function loadData(){
     for(const c of cats) for(const t of catTok[c[0]]) set.add(t);
     for(const s of r[13]) for(const t of subTok[s]) set.add(t);
     const c=obj.ctys[r[3]]||"";
-    return {i,t:r[0],issn:r[1],pub:obj.pubs[r[2]]||"",cty:c,q:r[4],sjr:r[5]/1000,h:r[6],cats,fl:r[8],cov:r[9],sid:r[10],did:r[11],kws,subs:r[13],langs:r[14].map(l=>obj.langs[l]),langEst:r[14].length?"":guessLang(r[0],c),apc:r[15],rev:r[16]>=0?obj.revs[r[16]]:"",fam:r[17]??6,url:r[18]||"",tp:r[19]||[],wk:r[20]||0,last:r[21]||"",docs:r[22]||0,set,title,latam:LATAM.has(c)};
+    return {i,t:r[0],issn:r[1],pub:obj.pubs[r[2]]||"",cty:c,q:r[4],sjr:r[5]/1000,h:r[6],cats,fl:r[8],cov:r[9],sid:r[10],did:r[11],kws,subs:r[13],langs:r[14].map(l=>obj.langs[l]),langEst:r[14].length?"":guessLang(r[0],c),apc:r[15],rev:r[16]>=0?obj.revs[r[16]]:"",fam:r[17]??6,url:r[18]||"",tp:r[19]||[],wk:r[20]||0,last:r[21]||"",docs:r[22]||0,sci:r[23]||"",set,title,latam:LATAM.has(c)};
   });
   const m=obj.meta;
-  $("#fresh").innerHTML=`Datos: <b>SCImago 2025</b> · DOAJ al <b>${fmtDate(m.doaj)}</b><br><span class="num">${fmt(m.n)}</span> revistas, <span class="num">${fmt(m.n_scopus)}</span> en Scopus`;
+  $("#fresh").innerHTML=`Datos: <b>SCImago 2025</b> · SciELO al <b>${fmtDate(m.scielo)}</b><br><span class="num">${fmt(m.n_shown||m.n)}</span> revistas: <span class="num">${fmt(m.n_scopus)}</span> en Scopus y <span class="num">${fmt(m.n_scielo||0)}</span> en SciELO`;
 }
 const fmt=n=>Number(n).toLocaleString("es-PE");
 const ES_W=new Set("del los las y la el estudios investigacion investigaciones sociedad salud educacion boletin cuadernos anales espanola espanol mexicana colombiana chilena argentina peruana cubana venezolana latinoamericana iberoamericana ciencia ciencias medicina enfermeria psicologia derecho economia historia filosofia politica sociologia ingenieria arquitectura comunicacion universidad gestion desarrollo".split(" "));
@@ -492,7 +493,7 @@ $("#addTopic").addEventListener("input",()=>{
   const out=[];
   if(TI.ready) TI.T.forEach((t,i)=>{if(norm(t[0]).includes(q)) out.push({k:"topics",i,l:t[0],tag:"Tema"});});
   S.data.cats.forEach((c,i)=>{if(norm(c).includes(q)) out.push({k:"cats",i,l:c,tag:"Scopus"});});
-  S.data.subs.forEach((c,i)=>{if(norm(c).includes(q)) out.push({k:"subs",i,l:c,tag:"DOAJ"});});
+  S.data.subs.forEach((c,i)=>{if(norm(c).includes(q)) out.push({k:"subs",i,l:c,tag:"Materia"});});
   out.sort((a,b)=>a.l.length-b.l.length);
   box.innerHTML=out.slice(0,30).map(o=>`<button type="button" data-k="${o.k}" data-i="${o.i}"><small>${o.tag}</small>${esc(o.l)}</button>`).join("")||`<div class="hint" style="padding:8px 10px">Sin coincidencias. Prueba en inglés (ej.: education, health, management).</div>`;
   box.hidden=false; suggIdx=-1;
@@ -744,19 +745,20 @@ function analyzeArticle(txt){
 }
 
 /* ---------- filters ---------- */
-S.qsel=new Set(["1","2","3","4","0"]);
+S.qsel=new Set(["1","2","3","4","0","d"]);
 function readFilters(){
   return {active:$("#fActive").checked, idx:$("#fIdx").value, acc:$("#fAccess").value, lang:$("#fLang").value, reg:$("#fRegion").value};
 }
 const qkey=j=>(j.fl&1)?String(j.q):"d";
 function passes(o,F){
   const j=o.j;
-  const scopus=j.fl&1, doaj=j.fl&8;
-  if(F.active && !(scopus && j.cov>=2026)) return false;
+  const scopus=j.fl&1, doaj=j.fl&8, scielo=j.fl&64;
+  if(!scopus&&!scielo) return false;
+  if(F.active && scopus && j.cov<2026 && !scielo) return false;
   if(F.idx==="scopus"&&!scopus) return false;
-  if(F.idx==="doaj"&&!doaj) return false;
-  if(F.idx==="both"&&!(scopus&&doaj)) return false;
-  const oa=(j.fl&2)||doaj, free=(doaj&&!(j.fl&16))||(j.fl&4);
+  if(F.idx==="scielo"&&!scielo) return false;
+  if(F.idx==="both"&&!(scopus&&scielo)) return false;
+  const oa=(j.fl&2)||doaj||scielo, free=(doaj&&!(j.fl&16))||(j.fl&4);
   if(F.acc==="oa"&&!oa) return false;
   if(F.acc==="free"&&!free) return false;
   if(F.acc==="nofee"&&!(free||!oa)) return false;
@@ -787,8 +789,8 @@ function applyFilters(){
   r.forEach(o=>o.rel=o.s/best);
   S.results=r; S.counts=counts; S.F=F; S.shown=25; S.open=new Set(); render();
 }
-const QK=[["1","Q1","var(--q1)"],["2","Q2","var(--q2)"],["3","Q3","var(--q3)"],["4","Q4","var(--q4)"],["0","Sin cuartil","var(--q0)"],["d","Solo DOAJ","var(--hue-pale)"]];
-function qchip(j){ if(!(j.fl&1)) return `<span class="qc q0" title="No está en Scopus">DOAJ</span>`; return j.q?`<span class="qc q${j.q}">Q${j.q}</span>`:`<span class="qc q0">s/c</span>`; }
+const QK=[["1","Q1","var(--q1)"],["2","Q2","var(--q2)"],["3","Q3","var(--q3)"],["4","Q4","var(--q4)"],["0","Sin cuartil","var(--q0)"],["d","Solo SciELO","var(--hue-pale)"]];
+function qchip(j){ if(!(j.fl&1)) return `<span class="qc q0" title="No está en Scopus; está en SciELO">SciELO</span>`; return j.q?`<span class="qc q${j.q}">Q${j.q}</span>`:`<span class="qc q0">s/c</span>`; }
 const noArt=()=>!S.prof.cats.length&&!S.prof.subs.length&&!S.prof.kws.length&&!(S.prof.topics||[]).length;
 const track=(name,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:title||name,event:true});}catch(_){}};
 function render(){
@@ -796,14 +798,14 @@ function render(){
   const sum=QK.reduce((a,[k])=>a+(c[k]||0),0);
   $("#total").textContent=fmt(r.length);
   $("#bar").innerHTML=QK.filter(([k])=>c[k]).map(([k,,col])=>`<span style="flex:${c[k]} 1 0;background:${col}" class="${S.qsel.has(k)?"":"off"}"></span>`).join("");
-  $("#steps").innerHTML=QK.map(([k,lab,col])=>{const avail=k!=="d"||!F.active;
+  $("#steps").innerHTML=QK.map(([k,lab,col])=>{const avail=true;
     return `<button type="button" class="step" data-q="${k}" aria-pressed="${S.qsel.has(k)}"${avail?"":" disabled"}><span class="k"><i style="background:${col}"></i>${lab}</span><span class="v">${avail?fmt(c[k]||0):"—"}</span></button>`;}).join("");
   const sortNote=$("#fSort").value==="fit"?"":" entre las 150 más afines";
-  document.querySelectorAll("#fQ .tg").forEach(b=>{const k=b.dataset.q;b.setAttribute("aria-pressed",S.qsel.has(k));if(k==="d")b.disabled=!!F.active;});
-  $("#qHelp").hidden=!F.active;
+  document.querySelectorAll("#fQ .tg").forEach(b=>{const k=b.dataset.q;b.setAttribute("aria-pressed",S.qsel.has(k));});
+  $("#qHelp").hidden=true;
   $("#count").textContent=r.length?`Mostrando ${fmt(Math.min(S.shown,r.length))} de ${fmt(r.length)}${sortNote}`:"";
   const f=$("#finding");
-  if(r.length){ const t=r[0].j; f.innerHTML=`${fmt(r.length)} revistas${F.active?" con cobertura Scopus hasta 2026":""} encajan con tu artículo. <span class="muted">La más afín es</span> ${esc(t.t)}${t.fl&1&&t.q?` <span class="muted">(Q${t.q})</span>`:""}.`; }
+  if(r.length){ const t=r[0].j; f.innerHTML=`${fmt(r.length)} revistas${F.active?" vigentes en Scopus o SciELO":""} encajan con tu artículo. <span class="muted">La más afín es</span> ${esc(t.t)}${t.fl&1&&t.q?` <span class="muted">(Q${t.q})</span>`:""}.`; }
   else f.textContent=noArt()?"Sube o pega tu artículo y pulsa Buscar revistas.":sum?"Ninguna revista queda con los cuartiles elegidos.":"Ninguna revista cumple estos filtros todavía.";
   if(!r.length){
     const noProf=!S.prof.cats.length&&!S.prof.subs.length&&!S.prof.kws.length&&!(S.prof.topics||[]).length;
@@ -819,7 +821,7 @@ function initials(t){const w=norm(t).split(" ").filter(x=>x&&!ISTOP.has(x)&&!/^\
 /* The journal's own website: looked up by ISSN in OpenAlex, then in DOAJ, when the visitor clicks.
    Until it is found (or where the browser blocks the lookup), the link opens the journal's SCImago or DOAJ page,
    which shows the official website. */
-function fichaUrl(j){return (j.fl&1)?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:`https://doaj.org/toc/${j.did}`;}
+function fichaUrl(j){return (j.fl&1)?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:(j.sci||`https://doaj.org/toc/${j.did}`);}
 const skey=j=>j.issn||j.t;
 function siteUrl(j){return j.url||S.sites&&S.sites[skey(j)]||fichaUrl(j);}
 S.sites={};
@@ -864,8 +866,8 @@ function paceText(j){
 function apcText(j){ if(j.fl&8) return j.fl&16?esc(j.apc):"Sin APC"; if(j.fl&4) return "Sin APC"; if(j.fl&2) return ""; return "Suscripción"; }
 const APC_TIP=j=>(j.fl&8)||(j.fl&4)?"":(j.fl&2)?"Revista de acceso abierto que no informa su APC en estas bases: revisa su web":"Revista por suscripción: publicar suele ser gratis; el acceso abierto opcional tiene costo";
 function row(o,n){
-  const j=o.j, D=S.data, scopus=j.fl&1, doaj=j.fl&8, open=S.open.has(j.i);
-  const url=scopus?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:`https://doaj.org/toc/${j.did}`;
+  const j=o.j, D=S.data, scopus=j.fl&1, doaj=j.fl&8, scielo=j.fl&64, open=S.open.has(j.i);
+  const url=fichaUrl(j);
   const g=`https://www.google.com/search?q=${encodeURIComponent('"'+j.t+'" author guidelines')}`;
   const site=siteUrl(j);
   const pct=Math.round(o.rel*100), ai=S.ai[j.i];
@@ -876,9 +878,9 @@ function row(o,n){
   let det="";
   if(open){
     const kv=[];
-    kv.push(["Indexación",[scopus?"Scopus":"",doaj?"DOAJ":""].filter(Boolean).join(" y ")]);
+    kv.push(["Indexación",[scopus?"Scopus":"",scielo?"SciELO":""].filter(Boolean).join(" y ")]);
     if(scopus) kv.push(["Cobertura Scopus",j.cov>=2026?`hasta ${j.cov}`:`<span class="warnc">hasta ${j.cov||"—"}</span>`],["SJR 2025 · índice H",`<span class="num">${j.sjr.toFixed(2)} · ${j.h}</span>`]);
-    kv.push(["Acceso",((j.fl&2)||doaj)?"Abierto":"Suscripción o híbrido"],["Costo para el autor",apc==="Suscripción"?"Publicar suele ser gratis; el acceso abierto opcional se paga (revisar en la web)":(apc||'<span class="muted">No informado: revisar en la web</span>')]);
+    kv.push(["Acceso",((j.fl&2)||doaj||scielo)?"Abierto":"Suscripción o híbrido"],["Costo para el autor",apc==="Suscripción"?"Publicar suele ser gratis; el acceso abierto opcional se paga (revisar en la web)":(apc||'<span class="muted">No informado: revisar en la web</span>')]);
     if(doaj&&(j.fl&32)&&(j.fl&16)) kv.push(["Exoneraciones","Sí, para autores de países en desarrollo"]);
     kv.push(["Idiomas",j.langs.length?j.langs.map(l=>ES_LANG[l]||l).join(", "):(j.langEst?`${ES_LANG[j.langEst]} <span class="muted">(estimado por el título)</span>`:"No informado")]);
     kv.push(["Del envío a la publicación",speedText(j)||'<span class="muted">No informado: revisar en su web</span>']);
@@ -892,13 +894,13 @@ function row(o,n){
       ${cats?`<div class="matches"><span>Categorías:</span> ${cats}</div>`:""}
       ${m.length?`<div class="matches"><span>Coincide con tu artículo en:</span> ${m.map(esc).join(" · ")}</div>`:""}
       ${ai&&ai.cuidado?`<div class="ai"><b>A tener en cuenta:</b> ${esc(ai.cuidado)}</div>`:""}
-      <div class="links">${scopus?`<a href="${url}" target="_blank" rel="noopener">Ficha en SCImago</a>`:""}${doaj?`<a href="https://doaj.org/toc/${j.did}" target="_blank" rel="noopener">Ficha en DOAJ</a>`:""}<a href="${site}" data-site="${j.i}" target="_blank" rel="noopener">Sitio web de la revista</a><a href="${g}" target="_blank" rel="noopener">Buscar normas para autores</a></div>
+      <div class="links">${scopus?`<a href="${url}" target="_blank" rel="noopener">Ficha en SCImago</a>`:""}${scielo&&j.sci?`<a href="${esc(j.sci)}" target="_blank" rel="noopener">Ficha en SciELO</a>`:""}<a href="${site}" data-site="${j.i}" target="_blank" rel="noopener">Sitio web de la revista</a><a href="${g}" target="_blank" rel="noopener">Buscar normas para autores</a></div>
     </div>`;
   }
   return `<li class="${open?"open":""}">
     <div class="rhead" data-i="${j.i}">
       <span class="rk">${n+1}</span>
-      <span class="cover f${j.fam}" title="${FAMN[j.fam]}" aria-hidden="true"><b>${initials(j.t)}</b><small>${scopus?(j.q?"Q"+j.q:"Scopus"):"OA"}</small></span>
+      <span class="cover f${j.fam}" title="${FAMN[j.fam]}" aria-hidden="true"><b>${initials(j.t)}</b><small>${scopus?(j.q?"Q"+j.q:"Scopus"):"SciELO"}</small></span>
       <span class="idc"><a class="jt" href="${site}" data-site="${j.i}" target="_blank" rel="noopener" title="Abrir el sitio web de la revista">${esc(j.t)}<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><span class="sub meta">${meta}</span>${line2}<button type="button" class="btn text more-btn" data-i="${j.i}" aria-expanded="${open}">${open?"Ocultar ficha":"Ver ficha"}</button></span>
       ${qchip(j)}
       <span class="cell r c-sjr">${scopus?j.sjr.toFixed(2):'<span class="dim">—</span>'}</span>
@@ -994,7 +996,7 @@ const dedupe=a=>{const m=new Map();for(const x of a) if(!m.has(x.id)) m.set(x.id
 function rowsOut(){
   const D=S.data;
   const head=["Puesto","Revista","Afinidad (%)","Editorial","País","ISSN","Indexación","Cuartil","Cobertura Scopus hasta","Semanas del envío a la publicación","Artículos en 2025","SJR","H-index","Acceso abierto","Costo para el autor","Idiomas","Coincidencias","Ficha"];
-  const rows=S.results.slice(0,100).map((o,n)=>{const j=o.j;return [n+1,j.t,Math.round(o.rel*100),j.pub,cty(j.cty),j.issn,[j.fl&1?"Scopus":"",j.fl&8?"DOAJ":""].filter(Boolean).join(" + "),j.fl&1?(j.q?"Q"+j.q:"sin cuartil"):"",j.fl&1?j.cov:"",j.wk||"",j.docs||"",j.fl&1?j.sjr.toFixed(3):"",j.fl&1?j.h:"",((j.fl&2)||(j.fl&8))?"Sí":"No",(apcText(j)||"Revisar en la web").replace(/&amp;/g,"&"),langsOf(j).map(l=>ES_LANG[l]||l).join(", ")+(j.langs.length||!j.langEst?"":" (estimado)"),[...o.mc.map(([c])=>D.cats[c]),...o.mk].join("; "),j.fl&1?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:`https://doaj.org/toc/${j.did}`];});
+  const rows=S.results.slice(0,100).map((o,n)=>{const j=o.j;return [n+1,j.t,Math.round(o.rel*100),j.pub,cty(j.cty),j.issn,[j.fl&1?"Scopus":"",j.fl&64?"SciELO":""].filter(Boolean).join(" + "),j.fl&1?(j.q?"Q"+j.q:"sin cuartil"):"",j.fl&1?j.cov:"",j.wk||"",j.docs||"",j.fl&1?j.sjr.toFixed(3):"",j.fl&1?j.h:"",((j.fl&2)||(j.fl&8))?"Sí":"No",(apcText(j)||"Revisar en la web").replace(/&amp;/g,"&"),langsOf(j).map(l=>ES_LANG[l]||l).join(", ")+(j.langs.length||!j.langEst?"":" (estimado)"),[...o.mc.map(([c])=>D.cats[c]),...o.mk].join("; "),j.fl&1?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:`https://doaj.org/toc/${j.did}`];});
   return [head,...rows];
 }
 $("#btnCsv").addEventListener("click",async()=>{
