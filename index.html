@@ -6,11 +6,11 @@
 <meta name="description" content="INDEX Lab Revistas: encuentra revistas científicas para tu artículo: cuartil SCImago 2025, cobertura en Scopus hasta 2026, APC, idioma y región. Gratis.">
 <meta property="og:title" content="INDEX Lab Revistas">
 <meta property="og:description" content="Revistas Scopus y SciELO afines a tu artículo, con cuartil, cobertura 2026, costo e idioma.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23141414%22/%3E%3Crect x=%229%22 y=%229%22 width=%225%22 height=%2222%22 rx=%221%22 fill=%22%23fff%22/%3E%3Crect x=%2216%22 y=%2213%22 width=%225%22 height=%2218%22 rx=%221%22 fill=%22%23bdbdbd%22/%3E%3Crect x=%2223%22 y=%2217%22 width=%225%22 height=%2214%22 rx=%221%22 fill=%22%238a8a8a%22/%3E%3Ccircle cx=%2231%22 cy=%2211%22 r=%223%22 fill=%22%231d5fbf%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%226%22 fill=%22%23172033%22/%3E%3Crect x=%227%22 y=%229%22 width=%2226%22 height=%2222%22 rx=%222%22 fill=%22%23fff%22/%3E%3Crect x=%227%22 y=%2214%22 width=%2226%22 height=%222%22 fill=%22%23B4233A%22/%3E%3Crect x=%2211%22 y=%2220%22 width=%2218%22 height=%221.6%22 fill=%22%23C9D6E8%22/%3E%3Crect x=%2211%22 y=%2225%22 width=%2212%22 height=%221.6%22 fill=%22%23C9D6E8%22/%3E%3C/svg%3E">
 <script data-goatcounter="https://indexlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <title>INDEX Lab Revistas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Achromatic ledger (seed 821985564). No-sidebar shell: one centred 1160px column.
    Grid: 360 (controls) + 12 (gap) + 788 (results) = 1160. One gap value, 12px, everywhere.
@@ -256,6 +256,165 @@ li.open .rhead{background:var(--active)}
   .toolbar .right{width:100%;gap:4px}
   .ladder .ph .aside{width:100%}
 }
+
+/* ================= INDEX Lab — catalog-card theme =================
+   Idea: the library card catalog. Ink navy on cool paper; the red header
+   rule and pale-blue ruling of an index card mark the two places where the
+   author writes (their article) and reads (each journal's card).
+   Literata (book serif) for journal titles and headings; Public Sans for UI. */
+:root{
+  --ground:#EEF1F5; --surface:#ffffff; --raised:#E6EBF2; --active:#F2F5F9;
+  --border:#D9E0EA; --rule:#E7ECF2; --control:#C3CDDA;
+  --text:#172033; --muted:#556275; --faint:#7A8698;
+  --primary:#172033; --primary-ink:#ffffff;
+  --hue:#2D5BA8; --hue-pale:#DDE6F4;
+  --red:#B4233A; --ruled:#C9D6E8; --scielo:#1F7A6B; --scielo-pale:#DCEFEA;
+  --positive:#1F7A6B; --negative:#B4233A;
+  --q1:#172033; --q2:#33497A; --q3:#6C82AC; --q4:#AFC0DA; --q0:#DCE3EE;
+  --radius-card:10px; --radius-control:8px; --radius-chip:6px;
+  --font:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"Public Sans",system-ui,sans-serif;
+}
+body{line-height:21px}
+::selection{background:var(--hue-pale)}
+
+/* header: a quiet masthead with a serif wordmark */
+.titlerow{padding-block:32px 24px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.mark{width:44px;height:44px}
+h1.wordmark{font-family:var(--serif);font-size:30px;line-height:34px;font-weight:600;letter-spacing:-.01em}
+.wm-brand{letter-spacing:.06em;font-weight:600}
+.wm-lab{font-weight:400}
+.wm-sep{height:24px;background:var(--control);margin:0 14px;vertical-align:-4px}
+.wm-tool{color:var(--red);font-weight:500;font-style:italic}
+.finding{font-size:15px;line-height:23px;color:var(--muted);margin-top:4px;max-width:70ch}
+.finding .muted{color:var(--faint)}
+.fresh{font-size:13px;line-height:19px}
+.fresh b{color:var(--text);font-weight:600}
+
+/* panels */
+.desk{gap:20px;grid-template-columns:372px minmax(0,1fr)}
+.side{gap:16px}
+.panel{border-color:var(--border);padding:22px;gap:14px;box-shadow:0 1px 0 rgba(23,32,51,.04)}
+h2{font-family:var(--serif);font-size:19px;line-height:26px;font-weight:600;letter-spacing:-.005em}
+.lbl{font-weight:600;color:var(--text)}
+.glabel{font-weight:600;color:var(--text);font-size:13px}
+
+/* the article panel is an index card: red header rule, ruled writing area */
+#p-art{position:relative;padding-top:26px;border-top:0;overflow:hidden}
+#p-art::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--red)}
+#p-art h2{font-size:22px;line-height:28px}
+textarea#art{min-height:176px;padding:6px 12px;line-height:28px;border-color:var(--control);
+  background-color:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--ruled) 27px,var(--ruled) 28px);
+  background-attachment:local;background-position:0 5px}
+textarea,input[type=text],select{border-radius:var(--radius-control);border-color:var(--control)}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--hue);box-shadow:0 0 0 3px var(--hue-pale)}
+.drop{border:1.5px dashed var(--control);border-radius:var(--radius-card);padding:14px;background:var(--active)}
+.drop:hover,.drop.over{background:var(--hue-pale);border-color:var(--hue)}
+.drop svg{width:26px;height:26px;color:var(--hue)}
+.drop b{font-size:14px;font-weight:600}
+.or{text-align:center;position:relative;margin:0}
+.or::before,.or::after{content:"";position:absolute;top:50%;width:22%;height:1px;background:var(--border)}
+.or::before{left:0}.or::after{right:0}
+
+/* buttons */
+.btn{font-weight:600;border-radius:var(--radius-control)}
+.btn.primary{height:46px;font-size:15px;background:var(--primary)}
+.btn.primary:hover{background:#24314d}
+.btn.text{color:var(--hue)}
+.btn.text:hover{background:var(--hue-pale)}
+.btn.more{height:40px;padding:0 22px;background:var(--surface);border:1px solid var(--border)}
+.btn.more:hover{border-color:var(--hue);background:var(--surface)}
+
+/* filters */
+.switch input:checked+i{background:var(--hue)}
+.tg{border-radius:999px;background:transparent;border:1px solid var(--control);height:32px;padding:0 12px}
+.tg[aria-pressed="true"]{background:#fff;border:1.5px solid var(--primary);color:var(--text)}
+.tg[aria-pressed="false"]{border-style:dashed;color:var(--faint)}
+.tg[data-q="d"] i{background:var(--scielo)!important}
+.chip{background:var(--hue-pale);border-radius:999px;padding:0 4px 0 4px}
+.chip .w{border-radius:999px;border-color:transparent;background:#fff;color:var(--hue)}
+.chip.kw{padding-left:10px}
+
+/* results summary: the quartile ladder */
+.ladder{padding:20px 22px;gap:14px;border-color:var(--border)}
+.ladder .ph h2{font-family:var(--serif);font-size:20px;font-weight:500}
+.ladder .ph h2 .num{font-family:var(--serif);font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.02em}
+.bar{height:10px;border-radius:999px;gap:3px}
+.bar span{border-radius:999px}
+.steps{gap:8px}
+.step{border-radius:var(--radius-control);padding:8px 10px;border-color:var(--border)}
+.step:hover{border-color:var(--hue)}
+.step .k{font-weight:600;font-size:12.5px;white-space:nowrap}
+.step .v{font-size:20px;line-height:26px;font-weight:600}
+.step[aria-pressed="false"]{background:transparent}
+.step[data-q="d"] .k i{background:var(--scielo)!important}
+.bar span[style*="--hue-pale"]{background:var(--scielo)!important}
+
+/* toolbar + legend */
+.toolbar select{min-width:200px;font-weight:500}
+.legend{font-size:12px;gap:4px 16px;color:var(--faint)}
+.legend i{width:8px;height:12px}
+
+/* the journal list: each row reads like a catalog card */
+.table{border-color:var(--border)}
+.thead{height:40px;font-weight:600;color:var(--faint);background:var(--active)}
+ol.list>li{border-bottom:1px solid var(--rule);position:relative}
+.rhead{padding-block:16px;min-height:92px}
+.rhead:hover{background:#F7F9FC}
+li.open{background:#fff;box-shadow:inset 4px 0 0 var(--red)}
+li.open .rhead{background:#fff}
+.jt,a.jt{font-family:var(--serif);font-size:17px;line-height:24px;font-weight:600;color:var(--text);letter-spacing:-.005em}
+a.jt:hover{color:var(--hue)}
+.sub{font-size:13px;line-height:19px}
+.sub.why{color:var(--muted)}
+.sub.why em{color:var(--faint)}
+.rk{font-family:var(--serif);font-size:15px;color:var(--faint)}
+.cover{border-radius:2px 4px 4px 2px;width:50px;height:68px}
+.cover b{font-family:var(--serif);font-weight:600}
+.qc{border-radius:999px;font-weight:600;min-width:36px}
+.qc.q2{background:var(--q2)} .qc.q3{background:var(--q3)}
+.qc.q4{background:var(--q4);color:var(--text)}
+.qc.q0[title*="SciELO"]{background:var(--scielo);color:#fff}
+.aff i{height:8px;border-radius:999px;background:var(--hue-pale)}
+.aff i b{background:var(--hue);border-radius:999px}
+.aff span{font-weight:600}
+.more-btn{color:var(--hue);text-decoration:none;font-weight:600}
+.more-btn:hover{text-decoration:underline}
+
+/* the open record: ruled like the back of an index card */
+.detail{background:#fff;padding:4px 20px 20px 116px;gap:14px}
+.kv{background:var(--active);border-radius:var(--radius-control);padding:14px 16px;gap:12px 18px}
+.kv dt{font-size:12px;color:var(--faint);font-weight:500}
+.kv dd{font-size:14px;font-weight:500;line-height:20px}
+.links{gap:8px}
+.links a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--hue);font-weight:600}
+.links a:hover{border-color:var(--hue);background:var(--hue-pale)}
+
+/* empty state: three steps */
+li.empty{padding:36px 28px;text-align:left}
+.guide{max-width:560px;margin:0 auto;color:var(--text)}
+.g-lead{font-family:var(--serif);font-size:24px;line-height:31px;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
+.guide ol{list-style:none;margin:0;padding:0;counter-reset:g;display:flex;flex-direction:column;gap:14px}
+.guide li{counter-increment:g;position:relative;display:block;min-height:30px;padding:3px 0 0 46px;font-size:15px;line-height:23px;color:var(--muted);border:0}
+.guide li::before{content:counter(g);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font-family:var(--serif);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:15px}
+.guide li b{color:var(--text);font-weight:600}
+
+/* footer */
+.foot{border-top:1px solid var(--border);padding-top:18px;margin-top:8px;font-size:13px;line-height:20px;max-width:80ch}
+.foot b{font-weight:600}
+
+@media (max-width:900px){
+  .titlerow{padding-block:20px 16px;margin-bottom:16px}
+  h1.wordmark{font-size:24px;line-height:28px}
+  .detail{padding:4px 16px 16px}
+  .ladder .ph h2 .num{font-size:32px}
+  .jt,a.jt{font-size:16px}
+}
+
+.brand{align-items:flex-start}
+.is-empty .ladder,.is-empty .toolbar,.is-empty .legend,.is-empty .thead{display:none}
+@media (max-width:900px){.mark{width:36px;height:36px;margin-top:2px}}
 </style>
 </head>
 <body>
@@ -264,7 +423,7 @@ li.open .rhead{background:var(--active)}
 <div class="col">
   <header class="titlerow">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="INDEX Lab"><rect width="40" height="40" rx="8" fill="#141414"/><rect x="9" y="9" width="5" height="22" rx="1" fill="#fff"/><rect x="16" y="13" width="5" height="18" rx="1" fill="#bdbdbd"/><rect x="23" y="17" width="5" height="14" rx="1" fill="#8a8a8a"/><circle cx="31" cy="11" r="3" fill="#1d5fbf"/></svg>
+      <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="INDEX Lab"><rect width="40" height="40" rx="6" fill="#172033"/><rect x="7" y="9" width="26" height="22" rx="2" fill="#fff"/><rect x="7" y="14" width="26" height="2" fill="#B4233A"/><rect x="11" y="20" width="18" height="1.6" fill="#C9D6E8"/><rect x="11" y="25" width="12" height="1.6" fill="#C9D6E8"/></svg>
       <div>
         <h1 class="wordmark"><span class="wm-brand">INDEX</span> <span class="wm-lab">Lab</span><span class="wm-sep" aria-hidden="true"></span><span class="wm-tool">Revistas</span></h1>
         <p class="finding" id="finding">Cargando el catálogo de revistas…</p>
@@ -804,12 +963,13 @@ function render(){
   document.querySelectorAll("#fQ .tg").forEach(b=>{const k=b.dataset.q;b.setAttribute("aria-pressed",S.qsel.has(k));});
   $("#qHelp").hidden=true;
   $("#count").textContent=r.length?`Mostrando ${fmt(Math.min(S.shown,r.length))} de ${fmt(r.length)}${sortNote}`:"";
+  document.body.classList.toggle("is-empty",noArt()&&!r.length);
   const f=$("#finding");
   if(r.length){ const t=r[0].j; f.innerHTML=`${fmt(r.length)} revistas${F.active?" vigentes en Scopus o SciELO":""} encajan con tu artículo. <span class="muted">La más afín es</span> ${esc(t.t)}${t.fl&1&&t.q?` <span class="muted">(Q${t.q})</span>`:""}.`; }
-  else f.textContent=noArt()?"Sube o pega tu artículo y pulsa Buscar revistas.":sum?"Ninguna revista queda con los cuartiles elegidos.":"Ninguna revista cumple estos filtros todavía.";
+  else f.textContent=noArt()?"Revistas Scopus y SciELO que publican sobre el tema de tu artículo.":sum?"Ninguna revista queda con los cuartiles elegidos.":"Ninguna revista cumple estos filtros todavía.";
   if(!r.length){
     const noProf=!S.prof.cats.length&&!S.prof.subs.length&&!S.prof.kws.length&&!(S.prof.topics||[]).length;
-    $("#list").innerHTML=`<li class="empty">${noProf?"Aquí aparecerán las revistas para tu artículo. Sube el PDF o Word, o pega el título, el resumen y las palabras clave, y pulsa <b>Buscar revistas</b>.":sum?"Activa más cuartiles arriba para ver revistas.":"Ninguna revista cumple todos los filtros. Prueba a quitar el idioma o ampliar la región."}</li>`;
+    $("#list").innerHTML=`<li class="empty">${noProf?`<div class="guide"><p class="g-lead">Encuentra dónde publicar tu artículo</p><ol><li><b>Sube tu artículo</b> en PDF o Word, o pega el título, el resumen y las palabras clave.</li><li><b>Pulsa Buscar revistas.</b> Comparamos tu tema con más de 30 000 revistas de Scopus y SciELO.</li><li><b>Abre la ficha</b> de cada revista para ver su cuartil, costo, idioma y tiempos, y revisa sus normas para autores.</li></ol></div>`:sum?"Activa más cuartiles arriba para ver revistas.":"Ninguna revista cumple todos los filtros. Prueba a quitar el idioma o ampliar la región."}</li>`;
     $("#btnMore").hidden=true; return;
   }
   $("#list").innerHTML=r.slice(0,S.shown).map((o,n)=>row(o,n)).join("");
