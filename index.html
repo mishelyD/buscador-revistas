@@ -338,7 +338,7 @@ li.open .rhead{background:var(--active)}
             </select>
           </label>
         </div>
-        <p class="lbl"><span class="help">El idioma viene de DOAJ. Cuando la revista no lo informa, se estima por su título y país.</span></p>
+        <p class="lbl"><span class="help">El idioma es el que declara la revista. Cuando no lo informa, se estima por su título y país.</span></p>
       </section>
       <section class="panel" id="p-prof" aria-labelledby="h-prof">
         <div class="ph"><h2 id="h-prof">Temas del artículo</h2><span class="aside">peso 1 a 3</span></div>
@@ -393,7 +393,7 @@ li.open .rhead{background:var(--active)}
       <div class="foot">
         <p><b>Revistas</b> es una herramienta de <b>INDEX Lab</b> para investigadores y autores.</p>
         <p><b>Indexación.</b> La herramienta muestra solo revistas indexadas en Scopus o en SciELO. Web of Science se añadirá cuando contemos con su lista oficial.</p>
-        <p><b>Fuentes.</b> Scopus: SCImago Journal Rank 2025, publicado en 2026, con cuartiles, categorías y cobertura. SciELO: lista oficial de revistas de la red SciELO (diciembre 2026). Datos complementarios de acceso abierto: Directory of Open Access Journals (DOAJ), con idiomas, palabras clave y APC. Temas de investigación y sitios web oficiales: OpenAlex (datos abiertos CC0), compilados por el proyecto JournalScope. Tiempos del envío a la publicación: declarados por cada revista a DOAJ (junio 2026).</p>
+        <p><b>Fuentes.</b> Scopus: SCImago Journal Rank 2025, publicado en 2026, con cuartiles, categorías y cobertura. SciELO: lista oficial de revistas de la red SciELO (diciembre 2026). Idiomas, palabras clave y APC: declarados por cada revista en directorios de acceso abierto. Temas de investigación y sitios web oficiales: OpenAlex (datos abiertos CC0), compilados por el proyecto JournalScope. Tiempos del envío a la publicación: declarados por cada revista (junio 2026).</p>
         <p><b>Antes de enviar.</b> Confirma en la web de cada revista su alcance, el costo vigente y las normas para autores. Desconfía de revistas que no estén en estas bases y prometan publicación rápida.</p>
       </div>
     </section>
@@ -821,7 +821,7 @@ function initials(t){const w=norm(t).split(" ").filter(x=>x&&!ISTOP.has(x)&&!/^\
 /* The journal's own website: looked up by ISSN in OpenAlex, then in DOAJ, when the visitor clicks.
    Until it is found (or where the browser blocks the lookup), the link opens the journal's SCImago or DOAJ page,
    which shows the official website. */
-function fichaUrl(j){return (j.fl&1)?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:(j.sci||`https://doaj.org/toc/${j.did}`);}
+function fichaUrl(j){return (j.fl&1)?`https://www.scimagojr.com/journalsearch.php?q=${j.sid}&tip=sid`:(j.sci||"");}
 const skey=j=>j.issn||j.t;
 function siteUrl(j){return j.url||S.sites&&S.sites[skey(j)]||fichaUrl(j);}
 S.sites={};
@@ -885,7 +885,7 @@ function row(o,n){
     kv.push(["Idiomas",j.langs.length?j.langs.map(l=>ES_LANG[l]||l).join(", "):(j.langEst?`${ES_LANG[j.langEst]} <span class="muted">(estimado por el título)</span>`:"No informado")]);
     kv.push(["Del envío a la publicación",speedText(j)||'<span class="muted">No informado: revisar en su web</span>']);
     kv.push(["Ritmo de publicación",paceText(j)||'<span class="muted">No informado: revisar en su web</span>']);
-    if(j.last){const [y,mo]=j.last.split("-"); kv.push(["Último artículo registrado en DOAJ",`${MES[+mo-1]} ${y}`]);}
+    if(j.last){const [y,mo]=j.last.split("-"); kv.push(["Último artículo registrado",`${MES[+mo-1]} ${y}`]);}
     if(j.rev) kv.push(["Revisión",ES_REV[j.rev]||j.rev]);
     if(j.issn) kv.push(["ISSN",`<span class="issn">${esc(j.issn)}</span>`]);
     const cats=j.cats.map(([c,q])=>esc(D.cats[c])+(q?" Q"+q:"")).join(" · ");
